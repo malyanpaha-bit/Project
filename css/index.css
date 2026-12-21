@@ -1,0 +1,11 @@
+/* Index.css — Stage 7 Modular CSS Bundle */
+@import './blocks/header.css';
+@import './blocks/hero.css';
+@import './blocks/products.css';
+@import './blocks/category.css';
+@import './blocks/product-details.css';
+@import './blocks/cart.css';
+@import './blocks/account.css';
+@import './blocks/dress-styles.css';
+@import './blocks/testimonials.css';
+@import './blocks/footer.css';

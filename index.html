@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop.co — Find Clothes That Match Your Style</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Anton&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+  <!-- Top Announcement Bar -->
+  <aside class="announcement" id="announcement-bar">
+    <p>Sign up and get 20% off your first order. <a href="login.html" data-route="login">Sign Up Now</a></p>
+    <button class="announcement__close" id="announcement-close" type="button" aria-label="Close announcement">&times;</button>
+  </aside>
+
+  <!-- Header -->
+  <header class="header" id="top">
+    <div class="container header__top">
+      <button class="menu-toggle" id="menu-toggle-btn" type="button" aria-label="Open mobile menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+
+      <a class="logo" href="index.html" data-route="home">SHOP.CO</a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <button class="main-nav__close" id="menu-close-btn" type="button" aria-label="Close menu">&times;</button>
+        <ul>
+          <li><a href="category.html" data-route="category">Shop <i class="fa-solid fa-chevron-down"></i></a></li>
+          <li><a href="category.html?category=shirts" data-route="category" data-param="category=shirts">On Sale</a></li>
+          <li><a href="category.html?category=tshirts" data-route="category" data-param="category=tshirts">New Arrivals</a></li>
+          <li><a href="category.html" data-route="category">Brands</a></li>
+        </ul>
+      </nav>
+
+      <form class="search-form" id="search-form" action="category.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Search products</label>
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="site-search" type="search" name="q" placeholder="Search for products..." autocomplete="off" />
+        <button type="button" id="search-clear-btn" class="search-form__clear" style="display:none;" aria-label="Clear search">&times;</button>
+      </form>
+
+      <ul class="user-nav">
+        <li class="user-nav__search-btn">
+          <a href="#" id="mobile-search-toggle" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a>
+        </li>
+        <li class="user-nav__cart-item" style="position: relative;">
+          <a href="cart.html" data-route="cart" aria-label="Shopping cart" class="cart-nav-link" style="display:inline-block;">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-count" class="cart-badge" style="display:none;">0</span>
+          </a>
+        </li>
+        <li class="user-nav__account-item">
+          <a href="#modal-auth" id="account-btn" aria-label="Account">
+            <i class="fa-regular fa-circle-user"></i>
+            <span id="user-display-name" class="user-name-tag"></span>
+          </a>
+        </li>
+      </ul>
+    </div>
+
+    <!-- Mobile Search Bar (Collapsible) -->
+    <div class="mobile-search-bar" id="mobile-search-bar">
+      <div class="container">
+        <form class="search-form search-form_mobile" id="mobile-search-form">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="search" placeholder="Search products..." autocomplete="off" />
+        </form>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Area -->
+  <main id="app-root">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero__inner">
+        <div class="hero__content">
+          <h1 id="hero-title">FIND CLOTHES<br />THAT MATCHES<br />YOUR STYLE</h1>
+          <p>Browse through our diverse range of meticulously crafted garments, designed to bring out your individuality and cater to your sense of style.</p>
+          <a class="btn" href="category.html" data-route="category">Shop Now</a>
+          <ul class="hero__stats">
+            <li><strong>200+</strong><span>International Brands</span></li>
+            <li><strong>2,000+</strong><span>High-Quality Products</span></li>
+            <li><strong>30,000+</strong><span>Happy Customers</span></li>
+          </ul>
+        </div>
+        <div class="hero__image">
+          <img src="assets/images/hero-models.jpg" alt="Models wearing the latest Shop.co collection" class="hero__main-banner" />
+          <span class="hero__spark hero__spark_big" aria-hidden="true">✳</span>
+          <span class="hero__spark hero__spark_small" aria-hidden="true">✳</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Brands Strip -->
+    <section class="brands" id="brands" aria-label="Featured brands">
+      <ul class="container">
+        <li><span class="brand-wordmark">VERSACE</span></li>
+        <li><span class="brand-wordmark brand-wordmark_serif">ZARA</span></li>
+        <li><span class="brand-wordmark">GUCCI</span></li>
+        <li><span class="brand-wordmark brand-wordmark_serif">PRADA</span></li>
+        <li><span class="brand-wordmark">Calvin Klein</span></li>
+      </ul>
+    </section>
+
+    <!-- New Arrivals -->
+    <section class="products container" id="new-arrivals" aria-labelledby="new-arrivals-title">
+      <h2 id="new-arrivals-title">NEW ARRIVALS</h2>
+      <ul class="products__list">
+        <li>
+          <article class="product-card" data-product-id="1">
+            <a class="product-card__media" href="product.html?id=1" data-route="product" data-param="id=1">
+              <img class="product-card__img" src="assets/images/product-tshirt.jpg" alt="T-shirt with Tape Details" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=1" data-route="product" data-param="id=1">T-shirt with Tape Details</a></h3>
+              <p class="product-card__rating">★★★★★ <span>4.5/5</span></p>
+              <p class="product-card__price"><data value="120">$120</data></p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="product-card" data-product-id="2">
+            <a class="product-card__media" href="product.html?id=2" data-route="product" data-param="id=2">
+              <img class="product-card__img" src="assets/images/product-jeans.jpg" alt="Slim fit blue jeans" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=2" data-route="product" data-param="id=2">Skinny Fit Jeans</a></h3>
+              <p class="product-card__rating">★★★★★ <span>3.5/5</span></p>
+              <p class="product-card__price">
+                <data value="240">$240</data>
+                <s><data value="260">$260</data></s>
+                <span class="discount">-20%</span>
+              </p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="product-card" data-product-id="3">
+            <a class="product-card__media" href="product.html?id=3" data-route="product" data-param="id=3">
+              <img class="product-card__img" src="assets/images/product-check-shirt.jpg" alt="Checkered casual shirt" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=3" data-route="product" data-param="id=3">Checkered Shirt</a></h3>
+              <p class="product-card__rating">★★★★★ <span>4.5/5</span></p>
+              <p class="product-card__price"><data value="180">$180</data></p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="product-card" data-product-id="4">
+            <a class="product-card__media" href="product.html?id=4" data-route="product" data-param="id=4">
+              <img class="product-card__img" src="assets/images/product-striped-shirt.jpg" alt="Sleeve striped T-shirt" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=4" data-route="product" data-param="id=4">Sleeve Striped T-shirt</a></h3>
+              <p class="product-card__rating">★★★★★ <span>4.5/5</span></p>
+              <p class="product-card__price">
+                <data value="130">$130</data>
+                <s><data value="160">$160</data></s>
+                <span class="discount">-30%</span>
+              </p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <a class="btn btn_outline" href="category.html" data-route="category">View All</a>
+    </section>
+
+    <!-- Top Selling -->
+    <section class="products container" id="products" aria-labelledby="top-selling-title">
+      <h2 id="top-selling-title">TOP SELLING</h2>
+      <ul class="products__list">
+        <li>
+          <article class="product-card" data-product-id="8">
+            <a class="product-card__media" href="product.html?id=8" data-route="product" data-param="id=8">
+              <img class="product-card__img" src="assets/images/product-vertical-shirt.jpg" alt="Vertical striped shirt" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=8" data-route="product" data-param="id=8">Vertical Striped Shirt</a></h3>
+              <p class="product-card__rating">★★★★★ <span>5.0/5</span></p>
+              <p class="product-card__price">
+                <data value="212">$212</data>
+                <s><data value="232">$232</data></s>
+                <span class="discount">-20%</span>
+              </p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="product-card" data-product-id="9">
+            <a class="product-card__media" href="product.html?id=9" data-route="product" data-param="id=9">
+              <img class="product-card__img" src="assets/images/product-graphic-tee.jpg" alt="Courage graphic T-shirt" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=9" data-route="product" data-param="id=9">Courage Graphic T-shirt</a></h3>
+              <p class="product-card__rating">★★★★★ <span>4.0/5</span></p>
+              <p class="product-card__price"><data value="145">$145</data></p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="product-card" data-product-id="10">
+            <a class="product-card__media" href="product.html?id=10" data-route="product" data-param="id=10">
+              <img class="product-card__img" src="assets/images/product-bermuda-shorts.jpg" alt="Loose fit bermuda shorts" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=10" data-route="product" data-param="id=10">Loose Fit Bermuda Shorts</a></h3>
+              <p class="product-card__rating">★★★★★ <span>3.0/5</span></p>
+              <p class="product-card__price"><data value="80">$80</data></p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+        <li>
+          <article class="product-card" data-product-id="11">
+            <a class="product-card__media" href="product.html?id=11" data-route="product" data-param="id=11">
+              <img class="product-card__img" src="assets/images/product-jeans-faded.jpg" alt="Faded skinny jeans" />
+            </a>
+            <div class="product-card__info">
+              <h3><a href="product.html?id=11" data-route="product" data-param="id=11">Faded Skinny Jeans</a></h3>
+              <p class="product-card__rating">★★★★★ <span>4.5/5</span></p>
+              <p class="product-card__price"><data value="210">$210</data></p>
+              <div class="product-card__swatches" aria-label="Available colors"></div>
+            </div>
+          </article>
+        </li>
+      </ul>
+      <a class="btn btn_outline" href="category.html" data-route="category">View All</a>
+    </section>
+
+    <!-- Dress Styles -->
+    <section class="dress-styles container" aria-labelledby="styles-title">
+      <h2 id="styles-title">BROWSE BY DRESS STYLE</h2>
+      <div class="dress-styles__grid">
+        <a href="category.html?style=casual" data-route="category" data-param="style=casual" class="dress-style dress-style_small">
+          <img src="assets/images/style-casual.jpg" alt="Casual style" />
+          <span>Casual</span>
+        </a>
+        <a href="category.html?style=formal" data-route="category" data-param="style=formal" class="dress-style dress-style_large">
+          <img src="assets/images/style-formal.jpg" alt="Formal style" />
+          <span style="color:#fff;">Formal</span>
+        </a>
+        <a href="category.html?style=party" data-route="category" data-param="style=party" class="dress-style dress-style_large">
+          <img src="assets/images/style-party.jpg" alt="Party style" />
+          <span style="color:#fff;">Party</span>
+        </a>
+        <a href="category.html?style=gym" data-route="category" data-param="style=gym" class="dress-style dress-style_small">
+          <img src="assets/images/style-gym.jpg" alt="Gym style" />
+          <span style="color:#fff;">Gym</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials container" aria-labelledby="testimonials-title">
+      <h2 id="testimonials-title">OUR HAPPY CUSTOMERS</h2>
+      <ul class="testimonials__list">
+        <li>
+          <article class="testimonial">
+            <p class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <h3>Sarah M. <i class="fa-solid fa-circle-check"></i></h3>
+            <p>“I'm blown away by the quality and style of the clothes I received. From casual wear to elegant dresses, every piece I've bought has exceeded my expectations.”</p>
+          </article>
+        </li>
+        <li>
+          <article class="testimonial">
+            <p class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <h3>Alex K. <i class="fa-solid fa-circle-check"></i></h3>
+            <p>“Finding clothes that align with my personal style used to be a challenge until I discovered Shop.co. The range is amazing.”</p>
+          </article>
+        </li>
+        <li>
+          <article class="testimonial">
+            <p class="testimonial__stars" aria-label="5 out of 5 stars">★★★★★</p>
+            <h3>James L. <i class="fa-solid fa-circle-check"></i></h3>
+            <p>“The quality, design, and fit are exceptional. I can confidently say that Shop.co has become my go-to for fashion.”</p>
+          </article>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Newsletter Section -->
+  <section class="newsletter container" id="newsletter" aria-labelledby="newsletter-title">
+    <div class="newsletter__inner">
+      <h2 id="newsletter-title">STAY UP TO DATE ABOUT OUR LATEST OFFERS</h2>
+      <form id="newsletter-form" action="#" method="post">
+        <label class="visually-hidden" for="newsletter-email">Email address</label>
+        <div class="newsletter__input">
+          <i class="fa-regular fa-envelope" aria-hidden="true"></i>
+          <input id="newsletter-email" type="email" name="email" placeholder="Enter your email address" autocomplete="email" required />
+        </div>
+        <button type="submit">Subscribe to Newsletter</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer__grid">
+      <section class="footer__about">
+        <a class="logo" href="index.html" data-route="home">SHOP.CO</a>
+        <p>We have clothes that suits your style and which you're proud to wear. From women to men.</p>
+        <ul class="social">
+          <li><a href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a></li>
+          <li><a href="#" aria-label="Facebook"><i class="fa-brands fa-facebook-f"></i></a></li>
+          <li><a href="#" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a></li>
+          <li><a href="#" aria-label="GitHub"><i class="fa-brands fa-github"></i></a></li>
+        </ul>
+      </section>
+      <nav aria-labelledby="footer-company">
+        <h2 id="footer-company">COMPANY</h2>
+        <ul>
+          <li><a href="#">About</a></li>
+          <li><a href="#">Features</a></li>
+          <li><a href="#">Works</a></li>
+          <li><a href="#">Career</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-help">
+        <h2 id="footer-help">HELP</h2>
+        <ul>
+          <li><a href="#">Customer Support</a></li>
+          <li><a href="#">Delivery Details</a></li>
+          <li><a href="#">Terms &amp; Conditions</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-faq">
+        <h2 id="footer-faq">FAQ</h2>
+        <ul>
+          <li><a href="#">Account</a></li>
+          <li><a href="#">Manage Deliveries</a></li>
+          <li><a href="#">Orders</a></li>
+          <li><a href="#">Payments</a></li>
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-resources">
+        <h2 id="footer-resources">RESOURCES</h2>
+        <ul>
+          <li><a href="#">Free eBooks</a></li>
+          <li><a href="#">Development Tutorial</a></li>
+          <li><a href="#">How to — Blog</a></li>
+          <li><a href="#">YouTube Playlist</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="container footer__bar">
+      <p>Shop.co © 2000–2023, All Rights Reserved</p>
+      <p class="payment-icons" aria-label="Accepted payment methods">
+        <i class="fa-brands fa-cc-visa"></i>
+        <i class="fa-brands fa-cc-mastercard"></i>
+        <i class="fa-brands fa-cc-paypal"></i>
+        <i class="fa-brands fa-cc-apple-pay"></i>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Unified Auth Modal Dialog -->
+  <div class="modal modal_type_auth" id="modal-auth" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal__overlay" id="modal-auth-overlay"></div>
+    <div class="modal__dialog">
+      <button class="modal__close" id="modal-auth-close" type="button" aria-label="Close dialog">&times;</button>
+      
+      <!-- Logged-in view -->
+      <div id="modal-auth-logged-in" style="display:none; text-align:center;">
+        <div class="user-avatar-circle" style="width:64px; height:64px; border-radius:50%; background:#000; color:#fff; display:flex; align-items:center; justify-content:center; font-size:24px; margin:0 auto 16px;">
+          <i class="fa-regular fa-user"></i>
+        </div>
+        <h2 class="modal__title" id="auth-welcome-name">Welcome back!</h2>
+        <p class="modal__text" id="auth-welcome-email">user@shop.co</p>
+        <div style="display:flex; flex-direction:column; gap:10px; margin-top:20px;">
+          <a href="cart.html" data-route="cart" class="btn btn_outline" id="modal-to-cart-btn">View My Cart &amp; Orders</a>
+          <button class="btn" id="modal-logout-btn" type="button" style="background:#dc2626; border-color:#dc2626;">Log Out</button>
+        </div>
+      </div>
+
+      <!-- Guest login/register view -->
+      <div id="modal-auth-guest">
+        <div class="modal-tabs">
+          <button class="modal-tabs__btn modal-tabs__btn_active" id="tab-login" type="button">Sign in</button>
+          <button class="modal-tabs__btn" id="tab-register" type="button">Create account</button>
+        </div>
+
+        <!-- Sign In Form -->
+        <form class="form" id="modal-login-form" action="login.html" method="get">
+          <p class="form__row">
+            <label for="modal-email">Email</label>
+            <input id="modal-email" type="email" name="email" placeholder="you@example.com" required />
+          </p>
+          <p class="form__row">
+            <label for="modal-password">Password</label>
+            <input id="modal-password" type="password" name="password" placeholder="••••••••" required />
+          </p>
+          <div class="form__error" id="modal-login-error"></div>
+          <button class="btn" type="submit" style="width:100%; margin-top:10px;">Sign in</button>
+          <p style="text-align:center; margin-top:12px; font-size:13px; color:#777;">
+            Demo account: <strong>alex@shop.co</strong> / <strong>password123</strong>
+          </p>
+        </form>
+
+        <!-- Register Form -->
+        <form class="form form_hidden" id="modal-register-form">
+          <p class="form__row">
+            <label for="modal-reg-name">Full name</label>
+            <input id="modal-reg-name" type="text" name="name" placeholder="Alex Johnson" required />
+          </p>
+          <p class="form__row">
+            <label for="modal-reg-email">Email address</label>
+            <input id="modal-reg-email" type="email" name="email" placeholder="alex@example.com" required />
+          </p>
+          <p class="form__row">
+            <label for="modal-reg-password">Password</label>
+            <input id="modal-reg-password" type="password" name="password" placeholder="Min. 6 characters" minlength="6" required />
+          </p>
+          <div class="form__error" id="modal-register-error"></div>
+          <button class="btn" type="submit" style="width:100%; margin-top:10px;">Create Account</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite"></div>
+
+  <!-- Scripts -->
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

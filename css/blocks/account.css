@@ -1,0 +1,255 @@
+/* Account & Authentication Pages */
+.account-page {
+  padding-top: 28px;
+  padding-bottom: 80px;
+}
+
+.account-page__title {
+  text-align: center;
+  margin: 0 0 8px;
+  font-family: var(--font-head);
+  font-size: 38px;
+  font-weight: 900;
+}
+
+.account-page__intro {
+  text-align: center;
+  margin: 0 0 38px;
+  color: #777;
+  font-size: 14px;
+}
+
+.account-layout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 950px;
+  margin: auto;
+}
+
+.account-card {
+  padding: 32px;
+  border: 1px solid #e6e6e6;
+  border-radius: var(--radius);
+  background: #fff;
+}
+
+.account-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-head);
+  font-size: 24px;
+}
+
+.account-card__text {
+  margin: 0 0 24px;
+  color: #777;
+  font-size: 13px;
+}
+
+.account-form__field {
+  margin: 0 0 18px;
+}
+
+.account-form__field label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.account-form__field input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid #ddd;
+  border-radius: 12px;
+  outline: 0;
+  font-size: 14px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.account-form__field input:focus {
+  border-color: #000;
+  box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.08);
+}
+
+.account-form__options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0 20px;
+  font-size: 12px;
+}
+
+.account-form__options a {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.account-form__submit {
+  width: 100%;
+  border-radius: 24px;
+}
+
+.account-form__terms {
+  margin: 12px 0 20px;
+  line-height: 1.5;
+  color: #666;
+}
+
+/* Logged-In User Dashboard */
+.account-dashboard {
+  max-width: 950px;
+  margin: auto;
+}
+
+.account-profile-header {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  border: 1px solid #eee;
+  border-radius: var(--radius);
+  background: #fdfdfd;
+  margin-bottom: 32px;
+}
+
+.account-avatar-large {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #000;
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  flex-shrink: 0;
+}
+
+.account-profile-meta {
+  flex: 1;
+}
+
+.account-profile-meta h1 {
+  margin: 0 0 4px;
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.account-profile-meta p {
+  margin: 0;
+  color: #777;
+  font-size: 13px;
+}
+
+.btn_logout {
+  min-height: 40px;
+  padding: 0 20px;
+  font-size: 13px;
+  gap: 8px;
+}
+
+.account-orders-section h2 {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 0 0 20px;
+}
+
+.no-orders-box {
+  text-align: center;
+  padding: 48px 20px;
+  background: #fbfbfb;
+  border: 1px dashed #ddd;
+  border-radius: var(--radius);
+  color: #777;
+}
+
+.orders-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.order-card {
+  border: 1px solid #eee;
+  border-radius: 16px;
+  padding: 20px;
+  background: #fff;
+}
+
+.order-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #f0f0f0;
+  margin-bottom: 14px;
+}
+
+.order-date {
+  font-size: 12px;
+  color: #888;
+  margin-left: 8px;
+}
+
+.order-status-badge {
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.status-processing {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.order-card__items {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 13px;
+  color: #555;
+  margin-bottom: 14px;
+}
+
+.order-item-row {
+  display: flex;
+  justify-content: space-between;
+}
+
+.order-card__total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid #f0f0f0;
+  font-size: 14px;
+}
+
+/* Responsive: 1280px / 1024px / 768px / 375px */
+@media (max-width: 768px) {
+  .account-layout {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+  .account-card {
+    padding: 24px 18px;
+  }
+  .account-profile-header {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+}

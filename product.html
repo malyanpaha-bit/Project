@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Product Details — Shop.co</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Anton&display=swap" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/index.css" />
+  <link rel="stylesheet" href="css/modal.css" />
+</head>
+<body>
+  <div class="announcement">
+    <p>Sign up and get 20% off your first order. <a href="login.html">Sign Up Now</a></p>
+    <button class="announcement__close" type="button" aria-label="Close announcement">&times;</button>
+  </div>
+
+  <header class="header" id="top">
+    <div class="container header__top">
+      <button class="menu-toggle" type="button" aria-label="Open menu"><i class="fa-solid fa-bars"></i></button>
+      <a class="logo" href="index.html">SHOP.CO</a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="category.html">Shop <i class="fa-solid fa-chevron-down"></i></a></li>
+          <li><a href="category.html?category=shirts">On Sale</a></li>
+          <li><a href="category.html?category=tshirts">New Arrivals</a></li>
+          <li><a href="category.html">Brands</a></li>
+        </ul>
+      </nav>
+      <form class="search-form" id="search-form" action="category.html" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Search products</label>
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input id="site-search" type="search" name="q" placeholder="Search for products..." autocomplete="off" />
+      </form>
+      <ul class="user-nav">
+        <li><a href="#" aria-label="Search"><i class="fa-solid fa-magnifying-glass"></i></a></li>
+        <li style="position: relative;">
+          <a href="cart.html" aria-label="Shopping cart" style="display:inline-block;">
+            <i class="fa-solid fa-bag-shopping"></i>
+            <span id="cart-count" style="display: none; position: absolute; top: -5px; right: -10px; background: #f33; color: white; border-radius: 50%; font-size: 10px; width: 18px; height: 18px; align-items: center; justify-content: center;">0</span>
+          </a>
+        </li>
+        <li><a href="login.html" aria-label="Account"><i class="fa-regular fa-circle-user"></i></a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main class="container product-page">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <a href="category.html">Shop</a>
+      <i class="fa-solid fa-chevron-right" aria-hidden="true"></i>
+      <span>Product details</span>
+    </nav>
+
+    <div class="product-page__layout">
+      <div class="product-gallery">
+        <div class="product-gallery__thumbs" aria-label="Product images">
+          <button class="product-gallery__thumb product-gallery__thumb_active" type="button">
+            <img src="assets/images/product-tshirt.jpg" alt="Front view" />
+          </button>
+          <button class="product-gallery__thumb" type="button">
+            <img src="assets/images/product-tshirt.jpg" alt="Detail view" />
+          </button>
+          <button class="product-gallery__thumb" type="button">
+            <img src="assets/images/product-tshirt.jpg" alt="Alternate view" />
+          </button>
+        </div>
+        <div class="product-gallery__main">
+          <img src="assets/images/product-tshirt.jpg" width="640" height="800" alt="Product" />
+        </div>
+      </div>
+
+      <article class="product-details">
+        <h1>Product Name</h1>
+        <p class="product-details__rating">
+          <span aria-label="5 out of 5 stars">★★★★★</span>
+          <span>4.5/5</span>
+        </p>
+        <p class="product-details__price">
+          <data value="0">$0</data>
+        </p>
+        <p class="product-details__description">Description will go here.</p>
+
+        <!-- Dynamic Multi-Color Selection -->
+        <div class="product-option">
+          <p class="product-option__label">Choose a color</p>
+          <div class="product-option__colors">
+            <!-- JS dynamically injects color swatches for each product -->
+          </div>
+        </div>
+
+        <div class="product-option">
+          <p class="product-option__label">Choose size</p>
+          <div class="product-option__sizes">
+            <button type="button">Small</button>
+            <button type="button">Medium</button>
+            <button class="product-option__size_active" type="button">Large</button>
+            <button type="button">X-Large</button>
+          </div>
+        </div>
+
+        <div class="product-details__actions">
+          <div class="quantity" aria-label="Quantity">
+            <button type="button" aria-label="Decrease quantity">−</button>
+            <span>1</span>
+            <button type="button" aria-label="Increase quantity">+</button>
+          </div>
+          <form action="#" method="post" style="flex:1;">
+            <button class="btn product-details__add" type="submit">Add to Cart</button>
+          </form>
+        </div>
+      </article>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__bar">
+      <p>Shop.co © 2000–2026, All Rights Reserved</p>
+      <a href="#top">Back to top</a>
+    </div>
+  </footer>
+
+  <script src="js/products.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
